@@ -1,7 +1,9 @@
 "use client";
 
-import { Mail, MapPin, Github, Linkedin, Twitter, ArrowRight } from "lucide-react";
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { Mail, MapPin, Github, Linkedin, Twitter, ArrowRight, Copy, Check } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { cn } from "@/lib/utils";
 
 const navItems = [
   { id: "email", icon: Mail, label: "Email Me", value: "rahim.cse.diu@gmail.com", href: "mailto:rahim.cse.diu@gmail.com", color: "hover:text-red-500 dark:hover:text-red-400" },
@@ -11,8 +13,20 @@ const navItems = [
 ];
 
 export function Contact() {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText("rahim.cse.diu@gmail.com");
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch (err) {
+      console.error("Failed to copy text: ", err);
+    }
+  };
+
   return (
-    <section id="contact" className="py-24 bg-muted/30">
+    <section id="contact" className="py-24 bg-muted/30 relative">
       <div className="max-w-[1200px] mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -46,13 +60,38 @@ export function Contact() {
                 I usually respond within 24 hours.
               </p>
             </div>
-            <a 
-              href="mailto:rahim.cse.diu@gmail.com"
-              className="text-lg font-medium hover:text-primary transition-colors inline-flex items-center gap-2"
-            >
-              rahim.cse.diu@gmail.com
-              <ArrowRight className="w-4 h-4" />
-            </a>
+            
+            <div className="flex flex-col gap-4">
+              <a 
+                href="mailto:rahim.cse.diu@gmail.com"
+                className="text-lg font-medium hover:text-primary transition-colors inline-flex items-center gap-2"
+              >
+                rahim.cse.diu@gmail.com
+                <ArrowRight className="w-4 h-4" />
+              </a>
+              
+              <button
+                onClick={handleCopy}
+                className={cn(
+                  "flex items-center gap-2 px-4 py-2 rounded-lg w-fit transition-all duration-200",
+                  "bg-secondary text-secondary-foreground text-sm font-medium",
+                  "hover:bg-secondary/80 focus:ring-2 focus:ring-primary/20",
+                  copied && "bg-green-500/10 text-green-600 dark:text-green-500 hover:bg-green-500/20"
+                )}
+              >
+                {copied ? (
+                  <>
+                    <Check className="w-4 h-4" />
+                    Copied to clipboard
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-4 h-4" />
+                    Copy email
+                  </>
+                )}
+              </button>
+            </div>
           </motion.div>
 
           {/* Social Links Grid */}
