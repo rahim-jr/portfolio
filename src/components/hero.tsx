@@ -1,14 +1,8 @@
 "use client";
 
 import { Github, Linkedin, Mail, ArrowDown } from "lucide-react";
-import dynamic from "next/dynamic";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
-
-const HeroScene = dynamic(
-  () => import("@/components/hero-scene").then((mod) => mod.HeroScene),
-  { ssr: false }
-);
 
 const socialLinks = [
   { icon: Github, href: "https://github.com/rahim-jr", label: "GitHub" },
@@ -22,8 +16,9 @@ export function Hero() {
       id="home"
       className="relative min-h-screen flex items-center overflow-hidden"
     >
-      {/* 3D Background */}
-      <HeroScene />
+      {/* Background gradients as fallback for 3D scene */}
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/20 rounded-full blur-[100px] -z-10 translate-x-1/2 -translate-y-1/2 opacity-50" />
+      <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-secondary/40 rounded-full blur-[100px] -z-10 -translate-x-1/2 translate-y-1/2 opacity-50" />
 
       {/* Content */}
       <div className="relative z-10 w-full max-w-[1200px] mx-auto px-6 py-24">

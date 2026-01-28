@@ -45,7 +45,7 @@ export function Navbar() {
             className="text-lg font-bold tracking-tight text-foreground hover:opacity-80 transition-opacity"
           >
             <span className="text-primary">&lt;</span>
-            Rahul
+            Rahim
             <span className="text-primary">/&gt;</span>
           </Link>
 
