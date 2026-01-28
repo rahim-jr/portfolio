@@ -55,7 +55,7 @@ function SpotlightCard({ skill, index }: { skill: typeof skills[0], index: numbe
           background: useMotionTemplate`
             radial-gradient(
               650px circle at ${mouseX}px ${mouseY}px,
-              ${skill.color}15,
+              rgba(99, 102, 241, 0.15),
               transparent 80%
             )
           `,

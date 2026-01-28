@@ -16,9 +16,10 @@ export function Hero() {
       id="home"
       className="relative min-h-screen flex items-center overflow-hidden"
     >
-      {/* Background gradients as fallback for 3D scene */}
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/20 rounded-full blur-[100px] -z-10 translate-x-1/2 -translate-y-1/2 opacity-50" />
-      <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-secondary/40 rounded-full blur-[100px] -z-10 -translate-x-1/2 translate-y-1/2 opacity-50" />
+      {/* Ambient Background Gradients */}
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/20 rounded-full blur-[120px] -z-10 translate-x-1/2 -translate-y-1/2 mix-blend-screen" />
+      <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-indigo-500/20 rounded-full blur-[120px] -z-10 -translate-x-1/2 translate-y-1/2 mix-blend-screen" />
+      <div className="absolute top-1/2 left-1/2 w-[600px] h-[600px] bg-violet-500/10 rounded-full blur-[150px] -z-20 -translate-x-1/2 -translate-y-1/2" />
 
       {/* Content */}
       <div className="relative z-10 w-full max-w-[1200px] mx-auto px-6 py-24">
@@ -71,9 +72,9 @@ export function Hero() {
               href="#projects"
               className={cn(
                 "px-8 py-4 rounded-full font-medium text-white",
-                "bg-primary",
-                "hover:bg-primary/90 hover:scale-105 transition-all duration-300",
-                "shadow-lg shadow-primary/25"
+                "bg-gradient-to-r from-indigo-500 to-violet-500",
+                "hover:scale-105 transition-all duration-300",
+                "shadow-lg shadow-indigo-500/25"
               )}
             >
               View Projects

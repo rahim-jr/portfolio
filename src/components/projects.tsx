@@ -93,9 +93,9 @@ export function Projects() {
               variants={item}
               className={cn(
                 "group relative flex flex-col p-6 h-full",
-                "glass rounded-2xl border border-white/10 dark:border-white/5",
-                "hover:border-primary/20 dark:hover:border-primary/20 transition-colors duration-300",
-                "bg-card/50 backdrop-blur-sm"
+                "glass-card group relative flex flex-col p-6 h-full",
+                "bg-card/30 hover:bg-card/50",
+                "transition-all duration-300"
               )}
             >
               <div className="mb-4">
